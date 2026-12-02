@@ -56,3 +56,8 @@ int findMotifPositions(const char* sequence, const char* motif, int* positions) 
     }
     return count;
 }
+
+// Purines are A and G. Everything else (C, T) is treated as not a purine.
+bool isPurine(char base) {
+    return base == 'A' || base == 'G';
+}
