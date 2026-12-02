@@ -36,3 +36,23 @@ int countMotif(const char* sequence, const char* motif) {
     }
     return count;
 }
+
+// Same search, but also stores the position (counting from 1) of every match.
+// Returns how many positions were stored.
+int findMotifPositions(const char* sequence, const char* motif, int* positions) {
+    if (*motif == '\0') {
+        return 0;
+    }
+
+    int count = 0;
+    const char* start = sequence;
+
+    while (*start != '\0' && count < MAXIMUM_RESULTS) {   // stop if the results array is full
+        if (motifMatchesHere(start, motif)) {
+            positions[count] = (start - sequence) + 1;    // pointer subtraction + 1 = human position
+            count++;
+        }
+        start++;
+    }
+    return count;
+}
