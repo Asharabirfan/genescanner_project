@@ -61,3 +61,24 @@ int findMotifPositions(const char* sequence, const char* motif, int* positions) 
 bool isPurine(char base) {
     return base == 'A' || base == 'G';
 }
+
+// Compares reference and sample letter by letter.
+// Fills the mutations array and returns how many mutations were stored.
+int compareSequences(const char* reference, const char* sample, Mutation* mutations) {
+    int count = 0;
+    const char* referencePointer = reference;
+    const char* samplePointer = sample;
+
+    // Loop while NEITHER pointer has reached its null character.
+    while (*referencePointer != '\0' && *samplePointer != '\0') {
+        if (*referencePointer != *samplePointer && count < MAXIMUM_RESULTS) {
+            mutations[count].position = (referencePointer - reference) + 1;
+            mutations[count].referenceBase = *referencePointer;
+            mutations[count].newBase = *samplePointer;
+            count++;
+        }
+        referencePointer++;
+        samplePointer++;
+    }
+    return count;
+}
