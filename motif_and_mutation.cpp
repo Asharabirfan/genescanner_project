@@ -64,6 +64,7 @@ bool isPurine(char base) {
 
 // Compares reference and sample letter by letter.
 // Fills the mutations array and returns how many mutations were stored.
+// If the sequences have different lengths, only the shared part is compared.
 int compareSequences(const char* reference, const char* sample, Mutation* mutations) {
     int count = 0;
     const char* referencePointer = reference;
