@@ -75,6 +75,12 @@ int compareSequences(const char* reference, const char* sample, Mutation* mutati
             mutations[count].position = (referencePointer - reference) + 1;
             mutations[count].referenceBase = *referencePointer;
             mutations[count].newBase = *samplePointer;
+            // Same family (both purines or both pyrimidines) = transition.
+            if (isPurine(*referencePointer) == isPurine(*samplePointer)) {
+                strcpy(mutations[count].mutationType, "transition");
+            } else {
+                strcpy(mutations[count].mutationType, "transversion");
+            }
             count++;
         }
         referencePointer++;
