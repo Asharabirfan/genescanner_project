@@ -21,12 +21,8 @@ void convertToUppercase(char* sequence);
 bool isValidDNA(const char* sequence);
 bool loadSequenceFromFile(const char* fileName, char* sequence);
 double calculateGCPercentage(const char* sequence);
-void findRichestWindow(const char* sequence, int windowSize,
-                       int* bestStartPosition, double* bestPercentage);
-bool saveReportToFile(const char* fileName, const char* sequence,
-                      double gcPercentage,
-                      const Mutation* mutations, int mutationCount,
-                      const OpenReadingFrame* frames, int frameCount);
+void findRichestWindow(const char* sequence, int windowSize, int* bestStartPosition, double* bestPercentage);
+bool saveReportToFile(const char* fileName, const char* sequence, double gcPercentage, const Mutation* mutations, int mutationCount, const OpenReadingFrame* frames, int frameCount);
 
 // Member 2
 int countMotif(const char* sequence, const char* motif);
