@@ -1,4 +1,5 @@
 #include <iostream>
+#include "genescan.h"
 using namespace std;
 
 int main() {
