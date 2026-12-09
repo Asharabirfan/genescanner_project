@@ -71,7 +71,7 @@ bool saveReportToFile(const char* fileName, const char* sequence, double guanine
     reportFile << "===== GENESCAN REPORT =====" << endl;
     reportFile << "Sequence: " << sequence << endl;
     reportFile << "Length: " << strlen(sequence) << " letters" << endl;
-    reportFile << "Guanine-cytosine content: " << guanineCytosinePercentage << " percent" << endl;
+    reportFile << "Guanine-cytosine content: " << guanineCytosinePercentage << " %" << endl;
     reportFile << endl;
 
     reportFile << "Mutations found: " << mutationCount << endl;
