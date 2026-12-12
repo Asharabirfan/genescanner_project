@@ -21,7 +21,7 @@ Type:
 g++ main.cpp sequence_input_output.cpp guanine_cytosine_analysis.cpp motif_and_mutation.cpp reading_frames_and_reverse_complement.cpp -o genescanner.exe
 
 3. Run the Program by typing:
-./genescanner.exe
+"./genescanner.exe"
 
 4. Select "1" on your keyboard and press "Enter" when asked for a file name:
    type the name of the file e.g. "sample_files/reference.txt"
