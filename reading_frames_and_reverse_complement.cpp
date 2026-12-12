@@ -14,7 +14,7 @@ void reverseComplement(const char* sequence, char* result) {
     while (*temp != '\0') {
         length++;
         temp++;    
-
+    }
     if (length == 0) {
         *result = '\0';
         return;
