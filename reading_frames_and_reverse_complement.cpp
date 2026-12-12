@@ -13,15 +13,14 @@ void reverseComplement(const char* sequence, char* result) {
     const char* temp = sequence;
     while (*temp != '\0') {
         length++;
-        temp++;
-    }
+        temp++;    
 
     if (length == 0) {
         *result = '\0';
         return;
     }
 
-    const char* reader = sequence + length - 1;
+    const char* reader = sequence + length - 1;  
     char* writer = result;
 
     for (int count = 0; count < length; count++) {
@@ -43,7 +42,7 @@ static bool isStopCodon(const char* position) {
     return false;
 }
 
-int findOpenReadingFrames(const char* sequence, OpenReadingFrame* frames) {
+int findOpenReadingFrames(const char* sequence, OpenReadingFrame* frames) {    
     int frameCount = 0;
     const char* start = sequence;
 
@@ -52,7 +51,7 @@ int findOpenReadingFrames(const char* sequence, OpenReadingFrame* frames) {
             const char* codon = start + 3;
             bool foundStop = false;
 
-            while (*codon != '\0' && *(codon + 1) != '\0' && *(codon + 2) != '\0') {
+            while (*codon != '\0' && *(codon + 1) != '\0' && *(codon + 2) != '\0') {     
                 if (isStopCodon(codon)) {
                     if (frameCount < MAXIMUM_RESULTS) {
                         frames[frameCount].startPosition = (start - sequence) + 1;
