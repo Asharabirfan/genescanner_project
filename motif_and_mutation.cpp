@@ -5,8 +5,6 @@
 #include <cstring>      // strcpy
 #include "genescan.h"
 
-// Helper: does the motif match starting exactly at 'start'?
-// Private to this file (static). Defined above the functions that use it.
 static bool motifMatchesHere(const char* start, const char* motif) {
     int offset = 0;
     while (*(motif + offset) != '\0') {            // go through every letter of the motif
@@ -19,7 +17,6 @@ static bool motifMatchesHere(const char* start, const char* motif) {
 }
 
 // Counts how many times the motif appears, including overlapping matches.
-// Example: sequence ATATA, motif ATA -> 2 (positions 1 and 3).
 int countMotif(const char* sequence, const char* motif) {
     if (*motif == '\0') {                          // empty motif: nothing to search for
         return 0;
