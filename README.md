@@ -4,7 +4,7 @@
 
 #Members:
 
-**M. Asharab Irfan (09-131262-052)
+M. Asharab Irfan (09-131262-052)
 Github Username: Asharabirfan
 
 Abdul Rahman Qazi (09-131262-084)
@@ -12,7 +12,6 @@ Github Username: AbdulRahmanQazi
 
 Shujah Ahmed (09-131262-048)
 Github Username: shujhaahmad357
-**
 
 #How to run the program
 1. Clone the repository and open folder within vscode
