@@ -55,7 +55,6 @@ bool loadSequenceFromFile(const char* fileName, char* sequence) {
 
     removeTrailingWhitespace(sequence);
     convertToUppercase(sequence);
-    return isValidDNA(sequence);
 
     if (!isValidDNA(sequence)) {
         cout << "Error: the file is empty or contains letters other than A, C, G and T." << endl;
