@@ -52,8 +52,13 @@ int main() {
                     frameCount = 0;
                     cout << "Reference sequence loaded successfully (" << strlen(referenceSequence) << " bases).\n";
                 } else {
-                    cout << "Error: Could not open file or sequence contains invalid characters.\n";
+        
+                    referenceLoaded = false;   
+                    mutationCount = 0;
+                    frameCount = 0;
                 }
+                
+        
                 break;
             }
             case 2: {
@@ -64,8 +69,10 @@ int main() {
                     sampleLoaded = true;
                     mutationCount = 0;
                     cout << "Sample sequence loaded successfully (" << strlen(sampleSequence) << " bases).\n";
-                } else {
-                    cout << "Error: Could not open file or sequence contains invalid characters.\n";
+              
+                 } else {
+                    sampleLoaded = false;
+                    mutationCount = 0;
                 }
                 break;
             }
