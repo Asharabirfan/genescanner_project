@@ -37,17 +37,18 @@ static void removeTrailingWhitespace(char* text) {
 } 
 
 bool loadSequenceFromFile(const char* fileName, char* sequence) {
+    sequence[0] = '\0';
+
     ifstream inputFile(fileName);
     if (!inputFile.is_open()) {
-        sequence[0] = '\0';
+        cout << "Error: Failed to open \"" << fileName << "\"." << endl;
         return false;
     }
 
-    sequence[0] = '\0';
     inputFile.getline(sequence, MAXIMUM_SEQUENCE_LENGTH);
 
     if (inputFile.fail() && !inputFile.eof()) {
-        cout << "Error: Failed to open \"" << fileName << "\"."<< endl;
+        cout << "Warning: the sequence is longer than " << MAXIMUM_SEQUENCE_LENGTH - 1 << " letters. Only the first " << MAXIMUM_SEQUENCE_LENGTH - 1 << " letters were used." << endl;
     }
 
     inputFile.close();
@@ -55,4 +56,10 @@ bool loadSequenceFromFile(const char* fileName, char* sequence) {
     removeTrailingWhitespace(sequence);
     convertToUppercase(sequence);
     return isValidDNA(sequence);
+
+    if (!isValidDNA(sequence)) {
+        cout << "Error: the file is empty or contains letters other than A, C, G and T." << endl;
+        return false;
+    }
+    return true;
 }
