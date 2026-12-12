@@ -7,8 +7,8 @@ using namespace std;
 int main() {
     char referenceSequence[MAXIMUM_SEQUENCE_LENGTH] = "";
     char sampleSequence[MAXIMUM_SEQUENCE_LENGTH] = "";
-    bool referenceLoaded = false;
-    bool sampleLoaded = false;
+    bool referenceLoaded = false;                       
+    bool sampleLoaded = false;                               
 
     Mutation mutations[MAXIMUM_RESULTS];
     int mutationCount = 0;
@@ -36,6 +36,7 @@ int main() {
             cout << "Invalid input. Please enter a number.\n";
             cin.clear();
             cin.ignore(1000, '\n');
+            choice = -1;  // Reset choice to avoid infinite loop
             continue;
         }
 
