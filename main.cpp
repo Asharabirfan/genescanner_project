@@ -7,8 +7,8 @@ using namespace std;
 int main() {
     char referenceSequence[MAXIMUM_SEQUENCE_LENGTH] = "";
     char sampleSequence[MAXIMUM_SEQUENCE_LENGTH] = "";
-    bool referenceLoaded = false;
-    bool sampleLoaded = false;
+    bool referenceLoaded = false;                       
+    bool sampleLoaded = false;                               
 
     Mutation mutations[MAXIMUM_RESULTS];
     int mutationCount = 0;
@@ -36,6 +36,7 @@ int main() {
             cout << "Invalid input. Please enter a number.\n";
             cin.clear();
             cin.ignore(1000, '\n');
+            choice = -1;  // // wrong input like don't treat it as Exit, show the menu again
             continue;
         }
 
@@ -51,8 +52,13 @@ int main() {
                     frameCount = 0;
                     cout << "Reference sequence loaded successfully (" << strlen(referenceSequence) << " bases).\n";
                 } else {
-                    cout << "Error: Could not open file or sequence contains invalid characters.\n";
+        
+                    referenceLoaded = false;   
+                    mutationCount = 0;
+                    frameCount = 0;
                 }
+                
+        
                 break;
             }
             case 2: {
@@ -63,8 +69,10 @@ int main() {
                     sampleLoaded = true;
                     mutationCount = 0;
                     cout << "Sample sequence loaded successfully (" << strlen(sampleSequence) << " bases).\n";
-                } else {
-                    cout << "Error: Could not open file or sequence contains invalid characters.\n";
+              
+                 } else {
+                    sampleLoaded = false;
+                    mutationCount = 0;
                 }
                 break;
             }
