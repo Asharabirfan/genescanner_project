@@ -36,7 +36,7 @@ int main() {
             cout << "Invalid input. Please enter a number.\n";
             cin.clear();
             cin.ignore(1000, '\n');
-            choice = -1;  // // wrong input like don't treat it as Exit, show the menu again
+            choice = -1;  // avoids wrong input as exit, show the menu again
             continue;
         }
 
